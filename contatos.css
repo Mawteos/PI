@@ -1,0 +1,85 @@
+/* --- BASE PADRONIZADA --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Open Sans', sans-serif; background-color: #f8fafc; overflow-x: hidden; position: relative; min-height: 100vh; }
+
+/* --- BLOBS DE FUNDO (Igual ao Sobre) --- */
+.bg-blob-1, .bg-blob-2 { position: fixed; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0.18; }
+.bg-blob-1 { width: 600px; height: 600px; background: #1200be; top: -10%; left: -10%; }
+.bg-blob-2 { width: 700px; height: 700px; background: #f38332; bottom: -10%; right: -10%; }
+
+/* --- NAVBAR (Padrão Atividades/Sobre) --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 30px 8%; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(15px);
+    position: sticky; top: 0; z-index: 1000;
+}
+.logo-area { display: flex; align-items: center; gap: 25px; }
+.logo { height: 90px; } /* Altura igual à do Sobre */
+.vertical-line { width: 2px; height: 50px; background-color: #eee; }
+.nav-menu { display: flex; list-style: none; gap: 50px; }
+.nav-menu a { text-decoration: none; color: #4A69BD; font-weight: 700; font-size: 20px; transition: 0.3s; }
+.nav-menu a.active { color: #1200be; border-bottom: 3px solid #1200be; padding-bottom: 8px; }
+
+/* --- CONTEÚDO --- */
+.content-wrapper { padding: 60px 8%; max-width: 1400px; margin: 0 auto; }
+.contact-container { display: flex; align-items: flex-start; gap: 80px; }
+
+/* Lado Esquerdo */
+.contact-side { flex: 1.2; }
+.main-title { font-size: 64px; color: #1200be; font-weight: 800; margin-bottom: 10px; line-height: 1.1; }
+.txt-blue { color: #00acee; }
+.subtitle { font-size: 18px; color: #555; margin-bottom: 35px; }
+
+.info-list { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+.info-card { 
+    background: white; padding: 20px; border-radius: 20px; display: flex; align-items: center; gap: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s;
+}
+.info-card:hover { transform: translateX(10px); }
+.insta-hover:hover { border-left: 5px solid #E1306C; }
+.whats-hover:hover { border-left: 5px solid #25D366; }
+.info-card h4 { color: #1200be; font-size: 18px; }
+
+/* Extra Box (Mapa + Horário) */
+.extra-box { background: white; padding: 25px; border-radius: 30px; box-shadow: 0 15px 35px rgba(18, 0, 190, 0.05); }
+.horario-tag { background: #f0f2ff; padding: 12px; border-radius: 15px; margin-bottom: 15px; color: #1200be; text-align: center; }
+.map-container { border-radius: 20px; overflow: hidden; border: 1px solid #eee; }
+
+/* Lado Direito - Formulário */
+.form-side { flex: 1; }
+.floating-form { 
+    background: white; padding: 40px; border-radius: 40px; 
+    box-shadow: 0 30px 60px rgba(18, 0, 190, 0.1);
+    animation: float 6s ease-in-out infinite;
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+.field { margin-bottom: 20px; }
+.field label { display: block; font-weight: 700; color: #1200be; margin-bottom: 8px; font-size: 13px; text-transform: uppercase; }
+.field input, .field textarea {
+    width: 100%; padding: 15px; border-radius: 15px; border: 2px solid #f1f5f9; background: #f8fafc; outline: none; transition: 0.3s;
+}
+.field input:focus, .field textarea:focus { border-color: #1200be; background: white; }
+.field textarea { height: 120px; resize: none; }
+
+.btn-send {
+    width: 100%; padding: 18px; background: #f38332; color: white; border: none;
+    border-radius: 20px; font-size: 18px; font-weight: 800; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(243, 131, 50, 0.3);
+}
+.btn-send:hover { background: #1200be; transform: scale(1.02); }
+
+/* WhatsApp Fixo */
+.whatsapp-fixed {
+    position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px;
+    background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); z-index: 1000;
+}
+.whatsapp-fixed img { width: 35px; }
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .contact-container { flex-direction: column; text-align: center; }
+    .main-title { font-size: 48px; }
+    .info-card { text-align: left; }
+}

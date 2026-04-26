@@ -1,0 +1,209 @@
+/* --- RESET E CONFIGURAÇÕES GERAIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #333;
+    background-color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- NOVO FUNDO DINÂMICO E CHEIO --- */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Padrão de pontinhos para dar textura */
+    background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.5;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(243, 131, 50, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* --- HEADER --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    height: 80px;
+    width: auto;
+}
+
+.vertical-line {
+    width: 2px;
+    height: 40px;
+    background-color: #ddd;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #4A69BD;
+    font-weight: 700;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+.nav-menu a.active {
+    color: #1200be;
+    border-bottom: 3px solid #1200be;
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    padding: 60px 8% 120px;
+    position: relative;
+}
+
+/* Círculo decorativo azul atrás do texto */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(18, 0, 190, 0.03);
+    border: 2px solid rgba(18, 0, 190, 0.05);
+    border-radius: 50%;
+    top: 10%;
+    left: -5%;
+    z-index: -1;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 58px;
+    color: #1200be;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.txt-orange { color: #f38332; }
+.txt-blue { color: #00acee; }
+.txt-cyan { color: #00acee; }
+
+.hero-content p {
+    font-size: 20px;
+    color: #444;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+/* --- BOTÕES --- */
+.button-group {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    padding: 15px 35px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary { background-color: #1200be; color: #fff; }
+.btn-secondary { background-color: #f38332; color: #fff; }
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+/* --- ILUSTRAÇÃO --- */
+.hero-illustration {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+/* Forma orgânica atrás das pessoas */
+.hero-illustration::after {
+    content: "";
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    background-color: #f0f9ff;
+    border-radius: 60% 40% 70% 30% / 40% 50% 60% 70%;
+    z-index: -1;
+    top: -5%;
+    right: -5%;
+    animation: blobMorph 10s linear infinite;
+}
+
+.hero-illustration img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+}
+
+/* --- ANIMAÇÃO DA FORMA --- */
+@keyframes blobMorph {
+    0% { border-radius: 60% 40% 70% 30% / 40% 50% 60% 70%; }
+    50% { border-radius: 30% 60% 40% 70% / 50% 40% 30% 60%; }
+    100% { border-radius: 60% 40% 70% 30% / 40% 50% 60% 70%; }
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .container { flex-direction: column; text-align: center; }
+    .hero-illustration { margin-top: 50px; justify-content: center; }
+    .nav-menu { display: none; }
+}
